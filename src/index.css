@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
+
+  /* Premium Royal NEXA Logo Palette */
+  --color-navy: #0C2925;
+  --color-navy-mid: #133C36;
+  --color-navy-deep: #071B18;
+  --color-accent: #D49A3A;
+  --color-accent-light: #E8BA5D;
+  --color-accent-hover: #A8721E;
+  --color-ivory: #F6F4EE;
+  --color-cream: #EDE8DC;
+  --color-muted: #495754;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+}
+
+/* Signature Editorial Display Helpers */
+.font-anton {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-hover);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+}
+
+.eyebrow-light::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-accent-light);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.accent-bar {
+  width: 4.75rem;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #D49A3A 0%, #E8BA5D 50%, #0C2925 100%);
+}
+
+.accent-bar-gold {
+  width: 4.75rem;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #E8BA5D 0%, #D49A3A 65%, transparent 100%);
+}
+
+/* Layered Ambient Royal Gold Glows (background-image NEVER overrides bg-[#0C2925]) */
+.ambient-warm-tr {
+  background-image: radial-gradient(
+    540px circle at 92% 8%,
+    rgba(212,154,58, 0.16),
+    rgba(232,186,93, 0.05) 46%,
+    transparent 74%
+  );
+}
+
+.ambient-warm-dark {
+  background-image: radial-gradient(
+    680px circle at 88% 12%,
+    rgba(232,186,93, 0.24),
+    rgba(212,154,58, 0.07) 44%,
+    transparent 72%
+  );
+}
+
+.ambient-royal-center {
+  background-image: radial-gradient(
+    760px circle at 50% 45%,
+    rgba(232,186,93, 0.14),
+    transparent 70%
+  );
+}
+
+/* Entrance Motion */
+@keyframes fadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.8s ease-out both;
+}
+
+.animate-fade-rise-delay-1 {
+  animation: fadeRise 0.8s ease-out 0.12s both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fadeRise 0.8s ease-out 0.24s both;
+}
+
+.animate-fade-rise-delay-3 {
+  animation: fadeRise 0.8s ease-out 0.36s both;
+}
+
+/* Showcase Carousel Smooth Sliding Animations */
+@keyframes slideCardNext {
+  0% {
+    opacity: 0.2;
+    transform: translateX(76px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideCardPrev {
+  0% {
+    opacity: 0.2;
+    transform: translateX(-76px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideWordNext {
+  0% {
+    opacity: 0;
+    transform: translateX(90px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideWordPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-90px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideCaptionNext {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideCaptionPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progressFill3s {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.slide-card-next {
+  animation: slideCardNext 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-card-prev {
+  animation: slideCardPrev 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-word-next {
+  animation: slideWordNext 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-word-prev {
+  animation: slideWordPrev 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-caption-next {
+  animation: slideCaptionNext 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-caption-prev {
+  animation: slideCaptionPrev 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.progress-fill-3s {
+  transform-origin: left center;
+  animation: progressFill3s 3000ms linear forwards;
+}
+
+/* Shimmer Gold Sweep */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Carousel crossfade */
+.showcase-bg {
+  transition: background-color 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Form Input System */
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(12,41,37, 0.14);
+  background-color: #ffffff;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #0C2925;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+  outline: none;
+}
+
+.field-input::placeholder {
+  color: rgba(73, 84, 102, 0.62);
+}
+
+.field-input:focus {
+  border-color: #D49A3A;
+  box-shadow: 0 0 0 3px rgba(212,154,58, 0.18);
+}
+
+/* Hide scrollbars cleanly where desired */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
