@@ -334,13 +334,11 @@ export function HomePage({
               {CAPABILITY_SPECS.map((spec, idx) => (
                 <div
                   key={spec.label}
-                  className={`flex items-center justify-between gap-4 px-6 py-5 ${
-                    idx < CAPABILITY_SPECS.length - 1
-                      ? 'border-b border-[#0C2925]/8'
-                      : ''
-                  } ${
-                    idx === CAPABILITY_SPECS.length - 2 ? 'md:border-b-0' : ''
-                  } ${idx % 2 === 0 ? 'md:border-r md:border-[#0C2925]/8' : ''}`}
+                  className={`flex items-center justify-between gap-4 px-6 py-5 ${idx < CAPABILITY_SPECS.length - 1
+                    ? 'border-b border-[#0C2925]/8'
+                    : ''
+                    } ${idx === CAPABILITY_SPECS.length - 2 ? 'md:border-b-0' : ''
+                    } ${idx % 2 === 0 ? 'md:border-r md:border-[#0C2925]/8' : ''}`}
                 >
                   <span className="text-xs font-semibold tracking-[0.14em] text-[#495754] uppercase">
                     {spec.label}
